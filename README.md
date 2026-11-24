@@ -18,17 +18,50 @@ Experiments, prototypes, and reflections across physical and computational desig
 
 ## Week-13
 
-### Computational Design: Teachable Machine Object Classifier — Nov 16
+### Computational Design: Teachable Machine Pose Classifier — Nov 19
+
+I trained a pose model in Google Teachable Machine that recognizes four upper-body poses: raise hand, clap, phone call, and raise both hands.
+
+[Open the model](https://teachablemachine.withgoogle.com/models/JTfqO_fZA/) · [Model files](./Computational_Design/Week_13/Nov_19/TM_PE/model/)
+
+<p align="center">
+    <img src="./Computational_Design/Week_13/Nov_19/Src/nov19-02-live-raise-hand.jpg" width="210" alt="Live preview recognizing raise hand at 100%">
+    <img src="./Computational_Design/Week_13/Nov_19/Src/nov19-03-live-phone-call.jpg" width="210" alt="Live preview recognizing phone call at 100%">
+    <img src="./Computational_Design/Week_13/Nov_19/Src/nov19-04-live-raise-both-hands.jpg" width="210" alt="Live preview recognizing raise both hands at 100%">
+</p>
+
+Unlike the image project, a pose project first runs PoseNet on every frame and trains only on the body keypoints, such as the wrists, elbows, shoulders, and face. The classifier never sees the phone or the keyboard. It only sees where the joints are.
+
+My first dataset came from Stanford 40 Actions. I chose four actions that can be done at a desk: raise hand (`waving_hands`), clap (`applauding`), phone call (`phoning`), and typing (`using_a_computer`). A Python script cropped each photo to the annotated person, giving 150 training images per class. I kept another 150 images as a holdout set and never uploaded them.
+
+When I tested this model with my webcam, it did not work. Clap and phone call were both recognized as raise hand, and typing could not be recognized at all, because my webcam cannot see my hands while I type. The web photos are very different from my webcam view. In the photos, the person fills the frame and is often shot from the side, while my webcam sees only my upper body from the front. Most raise-hand photos are frontal upper-body shots, so they looked the most like my webcam image.
+
+For the final model, I stopped using the Stanford photos and recorded all samples of myself with my webcam, so the training data shows the same view the model sees during testing. I also replaced typing with raise both hands, a pose the webcam can see and that is clearly different from raising one hand. I then retrained the model with the four classes.
+
+| Class | Samples | Webcam |
+| --- | ---: | ---: |
+| raise hand | 430 | 430 |
+| clap | 354 | 354 |
+| phone call | 505 | 505 |
+| raise both hands | 154 | 154 |
+
+<p align="center">
+    <img src="./Computational_Design/Week_13/Nov_19/Src/nov19-01-pose-samples.png" width="320" alt="Teachable Machine classes with webcam pose samples: raise hand 430, clap 354, phone call 505, raise both hand 154">
+</p>
+
+All 1,443 samples show the same person, room, and camera angle. The classes are also unbalanced: phone call has 505 samples, while raise both hands has only 154.
+
+### Computational Design: Teachable Machine Object Classifier — Nov 17
 
 I trained an image classifier in Google Teachable Machine that recognizes six desk objects: cup, watch, phone, headphone, mouse, and bottle.
 
-[Open the model](https://teachablemachine.withgoogle.com/models/nli0F56XE/) · [Data key](./Computational_Design/Week_13/Nov_16/TM_OD/data_key.json) · [Project files](./Computational_Design/Week_13/Nov_16/TM_OD/)
+[Open the model](https://teachablemachine.withgoogle.com/models/nli0F56XE/) · [Data key](./Computational_Design/Week_13/Nov_17/TM_OD/data_key.json) · [Project files](./Computational_Design/Week_13/Nov_17/TM_OD/)
 
 <p align="center">
-    <img src="./Computational_Design/Week_13/Nov_16/Src/nov16-03-live-phone.jpg" width="210" alt="Live preview recognizing a phone at 95%">
-    <img src="./Computational_Design/Week_13/Nov_16/Src/nov16-04-live-bottle-insulated.jpg" width="210" alt="Live preview recognizing an insulated bottle at 98%">
-    <img src="./Computational_Design/Week_13/Nov_16/Src/nov16-05-live-bottle-water.jpg" width="210" alt="Live preview recognizing a water bottle at 100%">
-    <img src="./Computational_Design/Week_13/Nov_16/Src/nov16-06-live-watch.jpg" width="210" alt="Live preview recognizing a watch at 95%">
+    <img src="./Computational_Design/Week_13/Nov_17/Src/nov17-03-live-phone.jpg" width="210" alt="Live preview recognizing a phone at 95%">
+    <img src="./Computational_Design/Week_13/Nov_17/Src/nov17-04-live-bottle-insulated.jpg" width="210" alt="Live preview recognizing an insulated bottle at 98%">
+    <img src="./Computational_Design/Week_13/Nov_17/Src/nov17-05-live-bottle-water.jpg" width="210" alt="Live preview recognizing a water bottle at 100%">
+    <img src="./Computational_Design/Week_13/Nov_17/Src/nov17-06-live-watch.jpg" width="210" alt="Live preview recognizing a watch at 95%">
 </p>
 
 All 897 training images come from open-source datasets or my webcam. A Python script cropped phone, mouse, and bottle from Open Images V7 bounding boxes. I added cup, watch, and headphone photos from other open-source datasets, and recorded webcam clips of myself holding the objects. `data_key.json` records each source, the per-class counts, and the folder structure. The 90 holdout images were never uploaded.
@@ -98,23 +131,23 @@ flowchart LR
     C --> D["Save the finished letter in the browser"]
 ```
 
-### Computational Design: Game Boy - Nov 2
+### Computational Design: Game Boy - Nov 3
 
 I expanded Week 10’s *Aero Striker ’89* into a four-game handheld. The power switch lights the battery indicator and starts a short boot animation. The D-pad selects a game on the LCD. I added a sound to the B button after finding that a silent return to the menu was easy to miss.
 
 [Play Game Boy](https://gameboy-khaki.vercel.app/) · [GitHub](https://github.com/HuiLiu1209/gameboy)
 
 <p align="center">
-    <img src="./Computational_Design/Week_11/Nov_2/Src/nov2-gameboy-power-off.jpg" width="285" alt="Handheld powered off">
-    <img src="./Computational_Design/Week_11/Nov_2/Src/nov2-gameboy-game-select.jpg" width="285" alt="Game selection on the LCD">
-    <img src="./Computational_Design/Week_11/Nov_2/Src/nov2-gameboy-space-raid.jpg" width="285" alt="Space Raid in play">
+    <img src="./Computational_Design/Week_11/Nov_3/Src/nov3-gameboy-power-off.jpg" width="285" alt="Handheld powered off">
+    <img src="./Computational_Design/Week_11/Nov_3/Src/nov3-gameboy-game-select.jpg" width="285" alt="Game selection on the LCD">
+    <img src="./Computational_Design/Week_11/Nov_3/Src/nov3-gameboy-space-raid.jpg" width="285" alt="Space Raid in play">
 </p>
 
 <p align="center">
-    <img src="./Computational_Design/Week_11/Nov_2/Src/nov2-gameboy-lcd-tetris.png" width="210" alt="Tetris">
-    <img src="./Computational_Design/Week_11/Nov_2/Src/nov2-gameboy-lcd-snake.png" width="210" alt="Snake">
-    <img src="./Computational_Design/Week_11/Nov_2/Src/nov2-gameboy-lcd-breakout.png" width="210" alt="Breakout">
-    <img src="./Computational_Design/Week_11/Nov_2/Src/nov2-gameboy-lcd-space-raid.png" width="210" alt="Space Raid">
+    <img src="./Computational_Design/Week_11/Nov_3/Src/nov3-gameboy-lcd-tetris.png" width="210" alt="Tetris">
+    <img src="./Computational_Design/Week_11/Nov_3/Src/nov3-gameboy-lcd-snake.png" width="210" alt="Snake">
+    <img src="./Computational_Design/Week_11/Nov_3/Src/nov3-gameboy-lcd-breakout.png" width="210" alt="Breakout">
+    <img src="./Computational_Design/Week_11/Nov_3/Src/nov3-gameboy-lcd-space-raid.png" width="210" alt="Space Raid">
 </p>
 
 ```mermaid
@@ -570,7 +603,7 @@ The **[Arduino code](./Physical_Computing/Week_5/Code/Uno_Servo_Code/Uno_Servo_C
     <img src="./Physical_Computing/Week_5/Src/final.gif" width="342" alt="final">
 </p>
 
-### Expressive Mechanics: Presentation Day - Sep 25
+### Expressive Mechanics: Presentation Day - Sep 24
 
 I presented the face-mirroring mechanism. During the presentation, a bug appeared: the eyebrow mechanism kept rotating without stopping. The cause is still unconfirmed, and the issue remains unresolved.
 
@@ -596,7 +629,7 @@ Alongside these references, I watched different mechanical and automata examples
     <img src="./Physical_Computing/Week_4/Src/concept2.jpeg" width="342" alt="concept sketch2">
 </p>
 
-### Expressive Mechanics: 3D-Printed Prototype Testing - Sep 18
+### Expressive Mechanics: 3D-Printed Prototype Testing - Sep 17
 
 After exploring different mechanical movements, I decided to create a face-mirroring mechanism with three servos. Each servo controls one facial feature: the eyelids, eyebrows, and mouth. 
 
@@ -623,7 +656,7 @@ When an object comes within 20 cm, the servo rotates to 90°. When the object mo
     <img src="./Physical_Computing/Week_3/Src/ultrasound-schematic-diagram.png" width="370" alt="ultrasound schematic diagram">
 </p>
 
-### Fabrication - Sep 17
+### Fabrication - Sep 10
 This week, I explored 3D printing through two different ring-making approaches.
 
 The first one was a Flash ring, based on the ring I made in the previous laser-cutting exercise. Since the overall form was relatively simple, I drew the profile directly in a sketch and extruded it into a 3D form. After separating the ring into different parts, I added M2 holes at the connection points so that the pieces could be assembled after printing.
