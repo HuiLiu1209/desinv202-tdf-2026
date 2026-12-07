@@ -29,6 +29,32 @@ I used Unity’s Figma connector to bring our start menu into Unity. The title s
 
 The three of us could control it together in rehearsal. During the presentation, the tracker kept losing one person’s body landmarks. We’d already split the camera view into left, middle, and right, but we still had to move around until it picked up all three of us. We suspected our clothes or the background played a part, but we couldn’t tell for sure.
 
+I was P2. Pose Landmarker tracked my shoulders and hips so I could steer by leaning. We added Face Landmarker because opening your mouth gave any of us a way to make the elephant trumpet while our hands were busy.
+
+**How one camera drove the elephant**
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 15
+    rankSpacing: 25
+    padding: 8
+---
+flowchart TD
+    cam["Camera frame · three people"]
+    cam --> pose["Pose Landmarker<br/>Hand height and lean per player"]
+    cam --> face["Face Landmarker<br/>Highest jawOpen score"]
+    pose -->|"Local UDP"| neutral["Unity subtracts each player's neutral pose"]
+    face -->|"Local UDP"| gate["Jaw score ≥ 0.5 for 0.25 s"]
+    neutral --> p1["P1 · raise left or right hand<br/>Walk forward or back"]
+    neutral --> p2["P2 · lean<br/>Steer left or right"]
+    neutral --> p3["P3 · hand gestures at targets<br/>Eat or drink"]
+    gate --> trumpet["Trumpet once<br/>Close mouth to reset"]
+```
+
+The team repo includes the Python camera bridge, our Unity scene, and the setup steps we used to run them together.
+
 [Watch the team demo](https://drive.google.com/drive/folders/1qAcGVPCauhHg67ZFzneLxmXj0plssQsz?usp=drive_link) · [Digiphant on GitHub](https://github.com/unsure-team/Digiphant)
 
 ### Computational Design: Digiphant Assets, Animation, and Collisions — Dec 1
@@ -41,11 +67,41 @@ The first thing I noticed when the elephant walked was that its feet slid across
     <img src="./Computational_Design/Week_15/Dec_1/Src/dec1-elephant-walk-study.jpg" width="620" alt="Side views of the elephant at successive points in its walk cycle">
 </p>
 
+**What happens when the elephant hits a tree**
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 18
+    rankSpacing: 22
+    padding: 8
+---
+flowchart TD
+    move["Player signals forward<br/>Slide along glancing hits"] --> check{"Moved under 0.4 m<br/>in one second?"}
+    check -->|No| player["Keep the player's steering"]
+    check -->|Yes| scan["Scan for 3.5 m of clearance"]
+    scan -->|Gap found| choose["Turn into a gap<br/>Favor the current goal"]
+    scan -->|Boxed in| reverse["Turn back"]
+    choose --> escape["Walk out, then return steering<br/>after 2.5 m or a 3 s timeout"]
+    reverse --> escape
+```
+
+In our automated Unity test, the elephant got stuck in 10 of 15 runs before the Meadow changes. In the next 15 runs it got stuck once and walked itself out. [Test results in PR #38](https://github.com/unsure-team/Digiphant/pull/38)
+
 ## Week-14
 
 ### Computational Design: Digiphant Git Workflow Over Thanksgiving — Nov 26
 
 We had Thanksgiving off, but we kept working on Digiphant. Our team mostly used Codex and Claude Code, so I put the rules in `AGENTS.md` and had `CLAUDE.md` point to it. We kept a stable version on `main`, branched off `dev` for each feature, and merged back through pull requests. We also let each other know which Unity scene we were editing so we wouldn’t overwrite someone else’s work.
+
+The Meadow Summer update went through this workflow. On Nov 24, I merged nine commits from `feature/summer-scene-edit` into `dev`. We had narrowed the playable area and used trees and rocks to mark its edges.
+
+<p align="center">
+    <img src="./Computational_Design/Week_14/Nov_24/Src/nov24-meadow-environment.jpg" width="560" alt="The path and tree line in our Meadow Summer scene in Unity">
+    <br>
+    <img src="./Computational_Design/Week_14/Nov_26/Src/digiphant-pr38-merged-to-dev.png" width="680" alt="GitHub pull request 38 showing Hui merging nine Meadow Summer commits from the feature branch into dev">
+</p>
 
 [Our Git workflow](https://github.com/unsure-team/Digiphant/blob/main/AGENTS.md) · [Claude Code instructions](https://github.com/unsure-team/Digiphant/blob/main/CLAUDE.md)
 
