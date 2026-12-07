@@ -13,8 +13,51 @@ Experiments, prototypes, and reflections across physical and computational desig
 | [Week 02](#week-02) | [Week 03](#week-03) | [Week 04](#week-04) | [Week 05](#week-05) |
 | [Week 06](#week-06) | [Week 07](#week-07) | [Week 08](#week-08) | [Week 09](#week-09) |
 | [Week 10](#week-10) | [Week 11](#week-11) | [Week 12](#week-12) | [Week 13](#week-13) |
+| [Week 14](#week-14) | [Week 15](#week-15) | | |
 
 <br>
+
+## Week-15
+
+### Computational Design: Digiphant Menu and Final Presentation — Dec 3
+
+I used Unity’s Figma connector to bring our start menu into Unity. The title spacing changed on import, and the three buttons ended up too close together. I adjusted them against the Figma frame. In the final menu, we could lean to choose an option and raise a hand to confirm. Then the elephant would stand up.
+
+<p align="center">
+    <img src="./Computational_Design/Week_15/Dec_3/Src/dec3-figma-menu-connector.png" width="680" alt="Digiphant title menu in Figma with New Game selected and the Unity connector open">
+</p>
+
+The three of us could control it together in rehearsal. During the presentation, the tracker kept losing one person’s body landmarks. We’d already split the camera view into left, middle, and right, but we still had to move around until it picked up all three of us. We suspected our clothes or the background played a part, but we couldn’t tell for sure.
+
+[Watch the team demo](https://drive.google.com/drive/folders/1qAcGVPCauhHg67ZFzneLxmXj0plssQsz?usp=drive_link) · [Digiphant on GitHub](https://github.com/unsure-team/Digiphant)
+
+### Computational Design: Digiphant Assets, Animation, and Collisions — Dec 1
+
+One of the forest packs we wanted was made for Unreal. I used Claude to build a tool to export the meshes and textures, then rebuilt the materials in Unity.
+
+The first thing I noticed when the elephant walked was that its feet slid across the ground. I matched its steps to its speed and adjusted the state machine so it could ease from walking into eating. I also changed the collision handling so it could slide past a tree when it hit at an angle.
+
+<p align="center">
+    <img src="./Computational_Design/Week_15/Dec_1/Src/dec1-elephant-walk-study.jpg" width="620" alt="Side views of the elephant at successive points in its walk cycle">
+</p>
+
+## Week-14
+
+### Computational Design: Digiphant Git Workflow Over Thanksgiving — Nov 26
+
+We had Thanksgiving off, but we kept working on Digiphant. Our team mostly used Codex and Claude Code, so I put the rules in `AGENTS.md` and had `CLAUDE.md` point to it. We kept a stable version on `main`, branched off `dev` for each feature, and merged back through pull requests. We also let each other know which Unity scene we were editing so we wouldn’t overwrite someone else’s work.
+
+[Our Git workflow](https://github.com/unsure-team/Digiphant/blob/main/AGENTS.md) · [Claude Code instructions](https://github.com/unsure-team/Digiphant/blob/main/CLAUDE.md)
+
+### Computational Design: Choosing a Forest for Digiphant — Nov 24
+
+We looked at three directions for Digiphant: an overgrown street like the ones in *The Last of Us*, a stylized NPR forest, and a realistic forest. We all use Macs, and we needed to track three people while the scene was running. We went with NPR so we could keep the foliage and shadows simple. I also liked how the elephant looked walking through it.
+
+<p align="center">
+    <img src="./Computational_Design/Week_14/Nov_24/Src/reference-the-last-of-us-part-ii.jpg" width="32%" alt="Ellie overlooking overgrown Seattle in The Last of Us Part II Remastered, by Naughty Dog">
+    <img src="./Computational_Design/Week_14/Nov_24/Src/reference-stylized-forest.jpg" width="32%" alt="Stylized forest from Quaternius’s Stylized Nature MegaKit">
+    <img src="./Computational_Design/Week_14/Nov_24/Src/reference-woodland.jpg" width="32%" alt="Natural woodland in Alexander Scholten’s Lush Dirt Path">
+</p>
 
 ## Week-13
 
