@@ -107,10 +107,10 @@ The Meadow Summer update went through this workflow. On Nov 24, I merged nine co
 
 ### Computational Design: Choosing a Forest for Digiphant — Nov 24
 
-We looked at three directions for Digiphant: an overgrown street like the ones in *The Last of Us*, a stylized NPR forest, and a realistic forest. We all use Macs, and we needed to track three people while the scene was running. We went with NPR so we could keep the foliage and shadows simple. I also liked how the elephant looked walking through it.
+We put the elephant on an overgrown city street in Unity to try out the look of *The Last of Us*. We also considered a stylized NPR forest and a realistic forest. We all use Macs, and we needed to track three people while the scene was running. We went with NPR so we could keep the foliage and shadows simple. I also liked how the elephant looked walking through it.
 
 <p align="center">
-    <img src="./Computational_Design/Week_14/Nov_24/Src/reference-the-last-of-us-part-ii.jpg" width="32%" alt="Ellie overlooking overgrown Seattle in The Last of Us Part II Remastered, by Naughty Dog">
+    <img src="./Computational_Design/Week_14/Nov_24/Src/040_city_sheet.jpg" width="32%" alt="Four views of our Digiphant city test in Unity, including the elephant on an overgrown street beneath a LOCKDOWN banner">
     <img src="./Computational_Design/Week_14/Nov_24/Src/reference-stylized-forest.jpg" width="32%" alt="Stylized forest from Quaternius’s Stylized Nature MegaKit">
     <img src="./Computational_Design/Week_14/Nov_24/Src/reference-woodland.jpg" width="32%" alt="Natural woodland in Alexander Scholten’s Lush Dirt Path">
 </p>
